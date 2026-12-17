@@ -15,3 +15,20 @@
 ```bash
 node --test snake/snake.test.mjs
 ```
+
+## 俄罗斯方块
+
+用浏览器打开 [`tetris/index.html`](tetris/index.html) 即可游玩，无需安装或构建。
+
+- ← → / A D：左右移动
+- ↑ / X：顺时针旋转，Z：逆时针旋转
+- ↓ / S：软降，空格：硬降
+- C：暂存方块
+- P：暂停 / 继续
+- R：重新开始
+
+运行逻辑测试：
+
+```bash
+node --test tetris/tetris.test.mjs
+```
