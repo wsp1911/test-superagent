@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>俄罗斯方块 · test-superagent</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23070d16'/%3E%3Crect x='2' y='6' width='4' height='4' fill='%2322d3ee'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23a78bfa'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23facc15'/%3E%3Crect x='6' y='10' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TETRIS</p>
+        <h1>俄罗斯方块</h1>
+      </div>
+      <div class="scores">
+        <div class="score-card">
+          <span class="score-label">得分</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="score-label">最高分</span>
+          <strong id="best">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <section class="board-wrap" aria-label="俄罗斯方块游戏">
+        <canvas id="board" width="300" height="600" aria-label="俄罗斯方块棋盘"></canvas>
+        <div id="overlay" class="overlay" aria-live="polite">
+          <div class="overlay-card">
+            <strong id="overlay-title">俄罗斯方块</strong>
+            <span id="overlay-text">按 Enter 或方向键开始</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side" aria-label="游戏信息">
+        <section class="panel">
+          <h2 class="panel-label">下一个</h2>
+          <canvas id="next" width="96" height="120" aria-label="接下来的方块"></canvas>
+        </section>
+        <section class="panel">
+          <h2 class="panel-label">暂存</h2>
+          <canvas id="hold" width="96" height="40" aria-label="暂存的方块"></canvas>
+        </section>
+        <div class="stats">
+          <div class="stat">
+            <span>等级</span>
+            <strong id="level">1</strong>
+          </div>
+          <div class="stat">
+            <span>消行</span>
+            <strong id="lines">0</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="controls">
+      <p class="hint">← → 移动 · ↑ / X 旋转 · Z 反转 · ↓ 软降 · 空格 硬降</p>
+      <p class="hint">C 暂存 · P 暂停 · R 重新开始</p>
+      <div class="buttons">
+        <button id="pause" type="button">暂停</button>
+        <button id="restart" type="button">重新开始</button>
+      </div>
+      <div class="touch-controls" role="group" aria-label="触屏控制">
+        <button type="button" data-action="left" aria-label="左移">←</button>
+        <button type="button" data-action="rotate" aria-label="旋转">⟳</button>
+        <button type="button" data-action="right" aria-label="右移">→</button>
+        <button type="button" data-action="down" aria-label="下移">↓</button>
+        <button type="button" data-action="drop" aria-label="硬降">⤓</button>
+        <button type="button" data-action="hold" aria-label="暂存">C</button>
+      </div>
+    </footer>
+  </main>
+  <script src="./tetris.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
