@@ -330,6 +330,14 @@ function frame(now) {
 
 window.addEventListener('keydown', (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+  // 聚焦按钮时把 Enter / Space 留给按钮自己的激活行为。
+  const onButton =
+    event.target instanceof Element && event.target.closest('button') !== null;
+  if (onButton && (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar')) {
+    return;
+  }
+
   const key = event.key.toLowerCase();
 
   switch (key) {
