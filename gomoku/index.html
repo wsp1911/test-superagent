@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>五子棋 · test-superagent</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GOMOKU</p>
+        <h1>五子棋</h1>
+      </div>
+      <div class="status-card" aria-live="polite">
+        <span id="turn-stone" class="stone-preview black" aria-hidden="true"></span>
+        <div class="status-text">
+          <strong id="turn-label">黑方落子</strong>
+          <span id="turn-meta">第 1 手</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="board-wrap" aria-label="五子棋游戏">
+      <canvas
+        id="board"
+        width="640"
+        height="640"
+        tabindex="0"
+        role="application"
+        aria-label="五子棋棋盘，15×15，黑方落子"
+      ></canvas>
+    </section>
+
+    <footer class="controls">
+      <p class="hint">点击交叉点落子 · 黑棋先行 · 五子连珠获胜</p>
+      <p class="hint secondary">方向键移动 · 回车落子 · U 悔棋 · R 重新开始</p>
+      <div class="buttons">
+        <button id="undo" type="button" disabled>悔棋</button>
+        <button id="restart" class="primary" type="button">重新开始</button>
+      </div>
+    </footer>
+  </main>
+  <script src="./gomoku.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

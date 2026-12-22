@@ -1,0 +1,251 @@
+:root {
+  color-scheme: dark;
+  --bg: #090d15;
+  --border: #293549;
+  --text: #f4ede2;
+  --muted: #a2a9b5;
+  --accent: #f3b64c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(1000px 600px at 50% -10%, #3c2a19 0%, var(--bg) 66%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.app {
+  width: min(100%, 580px);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(17, 26, 40, 0.86);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.48);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+  padding: 9px 14px 9px 11px;
+  border: 1px solid rgba(243, 182, 76, 0.26);
+  border-radius: 14px;
+  background: rgba(243, 182, 76, 0.08);
+}
+
+.status-text {
+  display: grid;
+  gap: 1px;
+  line-height: 1.2;
+}
+
+.status-text strong {
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.status-text span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stone-preview {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.stone-preview.black {
+  background: radial-gradient(circle at 34% 30%, #6d7684 0%, #272c34 36%, #080a0d 100%);
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.55);
+}
+
+.stone-preview.white {
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #f1ecdf 55%, #bcb4a3 100%);
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.45);
+}
+
+.stone-preview.none {
+  border: 2px dashed rgba(162, 169, 181, 0.55);
+}
+
+body[data-status="won"] .status-card {
+  border-color: rgba(243, 182, 76, 0.62);
+  background: rgba(243, 182, 76, 0.15);
+  box-shadow: 0 0 24px rgba(243, 182, 76, 0.12);
+}
+
+.board-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(243, 182, 76, 0.34);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.controls {
+  display: grid;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.hint.secondary {
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+button {
+  padding: 9px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #1a283b;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+button:hover:not(:disabled) {
+  background: #22344c;
+  border-color: #3a506d;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button.primary {
+  border-color: rgba(243, 182, 76, 0.46);
+  background: #3a2c19;
+  color: #ffe5b3;
+}
+
+button.primary:hover:not(:disabled) {
+  border-color: rgba(243, 182, 76, 0.72);
+  background: #47351d;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .app {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .topbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.22em;
+  }
+
+  .status-card {
+    min-width: 0;
+    padding: 7px 10px 7px 8px;
+    gap: 8px;
+  }
+
+  .status-text strong {
+    font-size: 15px;
+  }
+
+  .stone-preview {
+    width: 25px;
+    height: 25px;
+  }
+
+  .buttons {
+    margin-top: 5px;
+  }
+
+  button {
+    padding: 9px 18px;
+  }
+}
