@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>俄罗斯方块 · test-superagent</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TETRIS</p>
+        <h1>俄罗斯方块</h1>
+      </div>
+      <div class="scores">
+        <div class="score-card">
+          <span class="score-label">得分</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="score-label">消行</span>
+          <strong id="lines">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="board-wrap" aria-label="俄罗斯方块游戏">
+      <canvas id="board" width="260" height="520" aria-label="俄罗斯方块棋盘"></canvas>
+      <div id="overlay" class="overlay" aria-live="polite">
+        <div class="overlay-card">
+          <strong id="overlay-title">俄罗斯方块</strong>
+          <span id="overlay-text">按方向键开始</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <p class="hint">← → 移动 · ↑ 旋转 · ↓ 加速下落 · P 暂停 · R 重新开始</p>
+      <div class="buttons">
+        <button id="pause" type="button">暂停</button>
+        <button id="restart" type="button">重新开始</button>
+      </div>
+    </footer>
+  </main>
+  <script src="./tetris.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
