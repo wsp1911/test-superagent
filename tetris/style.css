@@ -1,0 +1,323 @@
+:root {
+  color-scheme: dark;
+  --bg: #080a15;
+  --border: #273153;
+  --text: #edf1ff;
+  --muted: #929dc2;
+  --accent: #a78bfa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(1000px 600px at 50% -10%, #2a1f5c 0%, var(--bg) 65%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.app {
+  width: min(100%, 480px);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(15, 19, 39, 0.84);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.scores {
+  display: flex;
+  gap: 10px;
+}
+
+.score-card {
+  min-width: 68px;
+  padding: 8px 12px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.09);
+  text-align: center;
+}
+
+.score-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.score-card strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(92px, 112px);
+  justify-content: center;
+  gap: 16px;
+  align-items: start;
+}
+
+.board-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 14px;
+  background: #0b1022;
+}
+
+canvas {
+  display: block;
+}
+
+#board {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 2;
+  touch-action: none;
+}
+
+.sidebar {
+  display: grid;
+  gap: 10px;
+}
+
+.next-panel,
+.stat-card {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(24, 30, 58, 0.72);
+  text-align: center;
+}
+
+.next-panel {
+  padding-bottom: 8px;
+}
+
+.panel-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+#next {
+  width: 100%;
+  max-width: 112px;
+  height: auto;
+  margin: 2px auto 0;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 8, 20, 0.64);
+  backdrop-filter: blur(2px);
+  text-align: center;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+/* 开始界面不遮挡初始方块，只把提示卡放在底部。 */
+body[data-status="ready"] .overlay {
+  align-items: end;
+  padding-bottom: 14px;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+body[data-status="ready"] .overlay-card {
+  background: rgba(8, 12, 27, 0.92);
+}
+
+.overlay-card {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(8, 12, 27, 0.88);
+}
+
+.overlay-card strong {
+  font-size: 21px;
+}
+
+.overlay-card span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.buttons,
+.touch-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #1a2242;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+button:hover:not(:disabled) {
+  background: #232d55;
+  border-color: #39477d;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.touch-controls button {
+  min-width: 44px;
+  padding: 7px 12px;
+  font-size: 16px;
+}
+
+@media (max-width: 460px) {
+  .app {
+    padding: 16px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .scores {
+    margin-left: auto;
+    gap: 6px;
+  }
+
+  .score-card {
+    min-width: 0;
+    padding: 6px 9px;
+  }
+
+  .score-card strong {
+    font-size: 19px;
+  }
+
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .board-wrap {
+    width: min(100%, 260px);
+    margin: 0 auto;
+  }
+
+  .sidebar {
+    width: min(100%, 340px);
+    margin: 0 auto;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .next-panel,
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  #next {
+    max-width: 64px;
+  }
+
+  .overlay-card {
+    padding: 12px 14px;
+  }
+
+  .overlay-card strong {
+    font-size: 18px;
+  }
+}
