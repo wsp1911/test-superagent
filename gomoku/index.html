@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>五子棋 · test-superagent</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GOMOKU</p>
+        <h1>五子棋</h1>
+      </div>
+      <div class="status-cards">
+        <div class="status-card turn-card" aria-live="polite">
+          <span id="turn-dot" class="turn-dot" data-player="black" aria-hidden="true"></span>
+          <div>
+            <span class="status-label">状态</span>
+            <strong id="turn-text">黑棋落子</strong>
+          </div>
+        </div>
+        <div class="status-card moves-card">
+          <span class="status-label">手数</span>
+          <strong id="move-count">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="board-wrap" aria-label="五子棋游戏">
+      <canvas id="board" width="600" height="600" aria-label="五子棋棋盘">你的浏览器不支持 Canvas。</canvas>
+    </section>
+
+    <div id="result" class="result-bar" aria-live="polite" hidden>
+      <div class="result-copy">
+        <p class="result-eyebrow">GAME OVER</p>
+        <strong id="result-title">黑棋获胜</strong>
+        <span id="result-text">五子连珠 · 共 9 手</span>
+      </div>
+      <button id="play-again" class="primary" type="button">再来一局</button>
+    </div>
+
+    <footer class="controls">
+      <p class="hint">黑棋先行 · 点击棋盘交叉点落子 · 五子连珠获胜 · <span class="shortcut">U 悔棋 / R 重新开始</span></p>
+      <div class="buttons">
+        <button id="undo" type="button">悔棋</button>
+        <button id="restart" type="button">重新开始</button>
+      </div>
+    </footer>
+  </main>
+  <script src="./gomoku.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
