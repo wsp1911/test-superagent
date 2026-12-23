@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>俄罗斯方块 · test-superagent</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TETRIS</p>
+        <h1>俄罗斯方块</h1>
+      </div>
+      <div class="scores">
+        <div class="score-card">
+          <span class="score-label">得分</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="score-label">最高分</span>
+          <strong id="best">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="playfield">
+      <div class="board-wrap" aria-label="俄罗斯方块游戏">
+        <canvas id="board" width="300" height="600" aria-label="俄罗斯方块棋盘"></canvas>
+        <div id="overlay" class="overlay" aria-live="polite">
+          <div class="overlay-card">
+            <strong id="overlay-title">俄罗斯方块</strong>
+            <span id="overlay-text">按方向键或 WASD 开始</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel next-panel" aria-label="下一个方块">
+          <span class="panel-label">下一个</span>
+          <canvas id="next" width="120" height="90" aria-label="下一个方块提示"></canvas>
+        </section>
+
+        <section class="stats" aria-label="游戏数据">
+          <div class="stat">
+            <span class="panel-label">等级</span>
+            <strong id="level">1</strong>
+          </div>
+          <div class="stat">
+            <span class="panel-label">消行</span>
+            <strong id="lines">0</strong>
+          </div>
+        </section>
+
+        <section class="panel help-panel" aria-label="操作说明">
+          <span class="panel-label">操作</span>
+          <ul class="key-list">
+            <li><span><kbd>←</kbd><kbd>→</kbd></span><span>移动</span></li>
+            <li><span><kbd>↑</kbd> / <kbd>X</kbd></span><span>旋转</span></li>
+            <li><span><kbd>Z</kbd></span><span>逆旋</span></li>
+            <li><span><kbd>↓</kbd></span><span>加速</span></li>
+            <li><span><kbd>空格</kbd></span><span>硬降</span></li>
+            <li><span><kbd>P</kbd></span><span>暂停</span></li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="controls">
+      <p class="hint">P / Esc 暂停 · R 重新开始</p>
+      <div class="buttons">
+        <button id="pause" type="button">暂停</button>
+        <button id="restart" type="button">重新开始</button>
+      </div>
+    </footer>
+  </main>
+  <script src="./tetris.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
